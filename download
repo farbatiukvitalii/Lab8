@@ -1,0 +1,14 @@
+#version 330 core
+
+in vec3 vColor;
+out vec4 FragColor;
+
+uniform float uTime;
+uniform float uIntensity;
+
+void main()
+{
+    float pulse = 0.70 + 0.30 * sin(uTime * 2.0);
+    vec3 animatedColor = vColor * pulse * uIntensity;
+    FragColor = vec4(animatedColor, 1.0);
+}
